@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Wal
+Comment=adw-gtk3 in pywal-Farben (~/.config/wal/gtk/install-gtk-theme.sh)
+
+[X-GNOME-Metatheme]
+GtkTheme=Wal
+IconTheme=breeze-dark

@@ -1,0 +1,14 @@
+.env
+.env.*
+*.key
+*.pem
+*.keyring
+*.keystore
+*.log
+*.sqlite*
+*.db
+auth.json
+credentials.json
+keyrings/
+sessions/
+cache/

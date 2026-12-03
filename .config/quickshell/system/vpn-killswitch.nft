@@ -1,0 +1,32 @@
+#!/usr/sbin/nft -f
+# Killswitch: outgoing traffic only through a WireGuard tunnel, whatever the connection is called.
+# Without an active VPN: no internet (only the tunnel's own packets, DHCP, LAN).
+
+table inet killswitch
+delete table inet killswitch
+
+table inet killswitch {
+    chain output {
+        type filter hook output priority 0; policy drop;
+
+        oif "lo" accept
+
+        # Everything through the tunnel is allowed
+        meta oifkind "wireguard" accept
+
+        # The tunnel's own (encrypted) packets to the VPN server. Connections imported by the VPN picker
+        # mark them (scripts/import_vpn_file.sh, fwmark 51820), so the server may use any port. Only
+        # root can set that mark.
+        meta mark 51820 accept
+        # Connections without the mark: WireGuard's usual port (add your server's port here if it differs)
+        udp dport 51820 accept
+
+        # DHCP + IPv6 neighbor discovery, otherwise the local network breaks
+        udp sport 68 udp dport 67 accept
+        udp sport 546 udp dport 547 accept
+        icmpv6 type { nd-router-solicit, nd-neighbor-solicit, nd-neighbor-advert } accept
+
+        # Local network (printer, NAS ...). Delete this line for a stricter mode.
+        ip daddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16 } accept
+    }
+}

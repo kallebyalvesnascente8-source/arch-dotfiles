@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Epic Games Launcher
+Exec=/home/lebinho/Applications/EpicGamesLauncher.AppImage
+Icon=applications-games
+Type=Application
+Categories=Game;
+Terminal=false

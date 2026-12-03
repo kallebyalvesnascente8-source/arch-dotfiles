@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Fortnite - Modo EAC
+Exec=kitty -e sudo eac-setup boot
+Icon=applications-games
+Type=Application
+Categories=Game;
+Terminal=false
