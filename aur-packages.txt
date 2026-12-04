@@ -1,0 +1,2 @@
+python-pywal16
+xdg-desktop-portal-termfilechooser
