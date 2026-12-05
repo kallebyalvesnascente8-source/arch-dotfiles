@@ -97,3 +97,20 @@ if ! CHECK=$(qs --private-check-compat 2>&1) || [ -n "$CHECK" ]; then
 fi
 
 echo "Configuracoes adicionais concluidas."
+
+# KEYRING_SETUP
+sudo pacman -S --needed gnome-keyring libsecret seahorse
+
+PAM=/etc/pam.d/greetd
+
+if [ -f "$PAM" ]; then
+    sudo cp -n "$PAM" "$PAM.bak"
+
+    if ! grep -qE '^auth.*pam_gnome_keyring.so' "$PAM"; then
+        echo 'auth optional pam_gnome_keyring.so' | sudo tee -a "$PAM"
+    fi
+
+    if ! grep -qE '^session.*pam_gnome_keyring.so' "$PAM"; then
+        echo 'session optional pam_gnome_keyring.so auto_start' | sudo tee -a "$PAM"
+    fi
+fi
