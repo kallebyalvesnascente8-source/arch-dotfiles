@@ -48,3 +48,4 @@ if userFile then
   userFile:close()
   dofile(userConfig)
 end
+hl.bind("SUPER + Z", hl.dsp.exec_cmd('kitty -e goanime "The Quintessential Quintuplets"'))

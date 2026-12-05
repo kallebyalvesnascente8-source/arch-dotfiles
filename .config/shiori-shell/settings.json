@@ -1,5 +1,13 @@
 {
   "night": {
     "temperature": 6000
+  },
+  "windows": {
+    "gapsIn": 5,
+    "gapsOut": 12,
+    "borderSize": 0
+  },
+  "folders": {
+    "wallpapers": "~/Imagens/Wallpaper"
   }
 }

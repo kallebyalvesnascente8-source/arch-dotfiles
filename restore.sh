@@ -64,3 +64,36 @@ restore ".bashrc"
 echo "Instalacao concluida!"
 echo "Backup anterior: $BACKUP"
 echo "Reinicie sua sessao para aplicar."
+
+# LEBINHO_EXTRAS
+
+echo "Instalando pacotes do AUR..."
+
+if command -v paru >/dev/null; then
+    paru -S --needed $(cat "$DIR/aur-packages.txt")
+elif command -v yay >/dev/null; then
+    yay -S --needed $(cat "$DIR/aur-packages.txt")
+else
+    echo "AUR helper nao encontrado."
+fi
+
+mkdir -p "$HOME/Music"
+systemctl --user enable mpd.service
+
+WALL="$(xdg-user-dir PICTURES)/Wallpaper"
+mkdir -p "$WALL"
+
+if [ -d "$DIR/wallpapers-current" ]; then
+    cp -a "$DIR/wallpapers-current/." "$WALL/"
+fi
+
+echo "Verificando Quickshell..."
+
+if ! CHECK=$(qs --private-check-compat 2>&1) || [ -n "$CHECK" ]; then
+    BUILD=$(mktemp -d)
+    git clone https://gitlab.archlinux.org/archlinux/packaging/packages/quickshell.git "$BUILD/quickshell"
+    (cd "$BUILD/quickshell" && makepkg -si)
+    qs --private-check-compat
+fi
+
+echo "Configuracoes adicionais concluidas."
